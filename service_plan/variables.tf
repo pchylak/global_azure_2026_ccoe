@@ -3,6 +3,7 @@ variable "resource_group" {
     location = string
     name     = string
   })
+  description = "resource group where service plan will be created"
 }
 
 variable "app_service_plan_name" {
@@ -12,7 +13,7 @@ variable "app_service_plan_name" {
 
 variable "sku_name" {
   type        = string
-  description = "Product name"
+  description = "Product and skuname"
 }
 
 variable "tags" {
