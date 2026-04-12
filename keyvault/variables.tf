@@ -1,16 +1,3 @@
-variable "project_name" {
-  type        = string
-  description = "Project name."
-}
-
-variable "environment" {
-  type = object({
-    name   = string
-    number = number
-  })
-  description = "Environment name and number."
-}
-
 variable "resource_group" {
   type = object({
     location = string

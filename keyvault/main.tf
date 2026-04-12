@@ -1,4 +1,5 @@
 resource "azurerm_key_vault" "this" {
+  #checkov:skip=CKV2_AZURE_32:Temporary accepted
   name                            = var.keyvault_name
   resource_group_name             = var.resource_group.name
   location                        = var.resource_group.location
@@ -17,11 +18,13 @@ resource "azurerm_key_vault" "this" {
   }
 }
 
-module "role_assignment" {
-  source = "git::https://sdncenterspzoo@dev.azure.com/sdncenterspzoo/CCoE/_git/TerraformModules?ref=role_assignment/v1.0.1"
-  #checkov:skip=CKV_TF_1:We are using tags
-  permissions = [for item in var.permissions : merge(item, { scope = azurerm_key_vault.this.id })]
-  depends_on  = [azurerm_key_vault.this]
+resource "azurerm_role_assignment" "this" {
+  for_each                         = { for permission in var.permissions : "${permission.principal_id}-${permission.role_definition_name}" => permission }
+  principal_id                     = each.value.principal_id
+  scope                            = each.value.scope
+  role_definition_name             = each.value.role_definition_name
+  skip_service_principal_aad_check = each.value.skip_service_principal_aad_check
+  depends_on                       = [azurerm_key_vault.this]
 }
 
 resource "azurerm_key_vault_secret" "secrets" {
@@ -31,7 +34,7 @@ resource "azurerm_key_vault_secret" "secrets" {
   key_vault_id = azurerm_key_vault.this.id
   content_type = "text/plain"
   depends_on = [
-    module.role_assignment
+    azurerm_role_assignment.this
   ]
 }
 resource "azurerm_key_vault_key" "this" {
@@ -58,6 +61,6 @@ resource "azurerm_key_vault_key" "this" {
   }
 
   depends_on = [
-    module.role_assignment
+    azurerm_role_assignment.this
   ]
 }

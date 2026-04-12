@@ -33,15 +33,7 @@ resource "azurerm_mssql_firewall_rule" "this" {
 
 resource "azurerm_mssql_database" "this" {
   for_each = { for database in var.databases : database.name => database }
-  name = format(
-    "%s-%02s",
-    replace(
-      azurecaf_name.this.result,
-      "mssql-${azurecaf_name.this.name}",
-      "msdb"
-    ),
-    each.value.name
-  )
+  name                 = each.value.name
   max_size_gb          = each.value.size
   server_id            = azurerm_mssql_server.this.id
   depends_on           = [azurerm_mssql_server.this]
