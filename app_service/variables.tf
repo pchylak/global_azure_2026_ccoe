@@ -3,6 +3,7 @@ variable "resource_group" {
     location = string
     name     = string
   })
+  description = "Resource group object with name and location properties"
 }
 
 variable "app_service_plan_id" {
@@ -26,8 +27,9 @@ variable "app_settings" {
 }
 
 variable "health_check_path" {
-  type    = string
-  default = "/status"
+  type        = string
+  default     = "/status"
+  description = "Health check path for the App Service"
 }
 
 variable "health_check_eviction_time_in_min" {
