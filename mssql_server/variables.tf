@@ -1,4 +1,4 @@
-variable "sqlServerName" {
+variable "sql_server_name" {
   type        = string
   description = "SQL server name"
 }
@@ -11,12 +11,12 @@ variable "resource_group" {
   description = "Resource group name and location."
 }
 
-variable "sqlServerAdmin" {
+variable "sql_server_admin" {
   type        = string
   description = "SQL server admin username"
 }
 
-variable "sqlServerVersion" {
+variable "sql_server_version" {
   type        = string
   description = "SQL server version number"
 }

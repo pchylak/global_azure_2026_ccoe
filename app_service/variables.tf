@@ -40,13 +40,15 @@ variable "ftps" {
 }
 
 variable "always_on" {
-  type    = bool
-  default = true
+  type        = bool
+  default     = true
+  description = "Indicates whether the app service is always on."
 }
 
 variable "https_only" {
-  type    = bool
-  default = true
+  type        = bool
+  default     = true
+  description = "Indicates whether the app service only accepts HTTPS traffic."
 }
 
 variable "identity_client_id" {
@@ -55,8 +57,9 @@ variable "identity_client_id" {
 }
 
 variable "http2_enabled" {
-  type    = bool
-  default = true
+  type        = bool
+  default     = true
+  description = "Indicates whether the app service has HTTP2 enabled."
 }
 
 variable "tags" {

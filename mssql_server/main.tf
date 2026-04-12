@@ -6,11 +6,11 @@ resource "random_password" "this" {
 #tfsec:ignore:azure-database-enable-audit
 #tfsec:ignore:azure-database-no-public-access
 resource "azurerm_mssql_server" "this" {
-  name                          = var.sqlServerName
+  name                          = var.sql_server_name
   resource_group_name           = var.resource_group.name
   location                      = var.resource_group.location
-  version                       = var.sqlServerVersion
-  administrator_login           = var.sqlServerAdmin #checkov:skip=CKV2_AZURE_7:SQL Auth in use for now
+  version                       = var.sql_server_version
+  administrator_login           = var.sql_server_admin #checkov:skip=CKV2_AZURE_7:SQL Auth in use for now
   administrator_login_password  = random_password.this.result
   minimum_tls_version           = "1.2"
   public_network_access_enabled = var.public_network_access
@@ -32,7 +32,7 @@ resource "azurerm_mssql_firewall_rule" "this" {
 }
 
 resource "azurerm_mssql_database" "this" {
-  for_each = { for database in var.databases : database.name => database }
+  for_each             = { for database in var.databases : database.name => database }
   name                 = each.value.name
   max_size_gb          = each.value.size
   server_id            = azurerm_mssql_server.this.id
