@@ -6,12 +6,13 @@ variable "resource_group" {
 }
 
 variable "app_service_plan_id" {
-  type = string
+  type        = string
+  description = "App Service plan ID"
 }
 
 variable "app_service_name" {
   type        = string
-  description = "Name application service"
+  description = "Name of the App Service"
 }
 
 variable "identity_id" {
@@ -20,7 +21,8 @@ variable "identity_id" {
 }
 
 variable "app_settings" {
-  type = map(any)
+  type        = map(any)
+  description = "App Service settings map"
 }
 
 variable "health_check_path" {
@@ -29,8 +31,9 @@ variable "health_check_path" {
 }
 
 variable "health_check_eviction_time_in_min" {
-  type    = number
-  default = 5
+  type        = number
+  default     = 5
+  description = "Health check eviction time in minutes"
 }
 
 variable "ftps" {
